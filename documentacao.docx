@@ -1,0 +1,39 @@
+Lista de Requisitos Funcionais do Sistema de Gestão de Estoque
+RF01 - Autenticação de Usuários
+O sistema deve permitir que usuários façam login utilizando credenciais únicas (nome de usuário e senha) para acessar as funcionalidades do sistema.​
+
+RF02 - Cadastro de Produtos
+O sistema deve permitir o cadastro de novos produtos eletrônicos no banco de dados, incluindo informações como código, nome, descrição, categoria, preço, fornecedor e quantidade inicial em estoque.​
+
+RF03 - Edição de Produtos
+O sistema deve permitir a edição dos dados de produtos já cadastrados, possibilitando atualização de informações como preço, descrição e fornecedor.​
+
+RF04 - Exclusão de Produtos
+O sistema deve permitir a exclusão de produtos do banco de dados, com validação para produtos que não possuem movimentação de estoque.​
+
+RF05 - Consulta de Produtos
+O sistema deve disponibilizar funcionalidade de busca e consulta de produtos cadastrados, permitindo filtros por nome, código, categoria ou fornecedor.​
+
+RF06 - Listagem de Produtos
+O sistema deve exibir lista completa de todos os produtos cadastrados no banco de dados, apresentando informações relevantes em formato de tabela.​
+
+RF07 - Registro de Entrada de Estoque
+O sistema deve registrar movimentações de entrada de produtos no estoque, capturando data, hora, quantidade, responsável pela operação e motivo da entrada.​
+
+RF08 - Registro de Saída de Estoque
+O sistema deve registrar movimentações de saída de produtos do estoque, capturando data, hora, quantidade, responsável pela operação e motivo da saída.​
+
+RF09 - Consulta de Histórico de Movimentações
+O sistema deve permitir consulta do histórico completo de movimentações (entradas e saídas) de cada produto, com filtros por período e tipo de operação.​
+
+RF10 - Alertas de Estoque Mínimo
+O sistema deve emitir alertas automáticos quando o nível de estoque de qualquer produto atingir o valor mínimo previamente configurado.​
+
+RF11 - Geração de Relatórios de Estoque
+O sistema deve gerar relatórios com informações sobre produtos em estoque, produtos abaixo do estoque mínimo e produtos sem movimentação em período determinado.​
+
+RF12 - Gestão de Níveis de Acesso
+O sistema deve implementar diferentes níveis de permissão de acesso, controlando quais funcionalidades cada tipo de usuário pode executar.​
+
+RF13 - Logout de Usuários
+O sistema deve permitir que usuários encerrem suas sessões de forma segura através da funcionalidade de logout.​
