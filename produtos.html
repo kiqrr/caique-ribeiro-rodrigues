@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>SAEP - Cadastro de Produtos | Sistema de Gestão de Estoque</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="produtos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-boxes"></i>
+                <span>SAEP Estoque</span>
+            </div>
+            <button class="toggle-btn" id="toggleSidebar">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="dashboard.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="produtos.html">
+                        <i class="fas fa-box"></i>
+                        <span>Cadastro de Produto</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="estoque.html">
+                        <i class="fas fa-warehouse"></i>
+                        <span>Gestão de Estoque</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="fornecedores.html">
+                        <i class="fas fa-truck"></i>
+                        <span>Fornecedores</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="relatorios.html">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Relatórios</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="alertas.html">
+                        <i class="fas fa-bell"></i>
+                        <span>Alertas</span>
+                        <span class="badge">3</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name" id="userName">Administrador</span>
+                    <span class="user-role" id="userRole">Administrador</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <h1>Cadastro de Produtos</h1>
+                <p class="breadcrumb">
+                    <i class="fas fa-home"></i> 
+                    <a href="dashboard.html">Início</a> / Cadastro de Produtos
+                </p>
+            </div>
+            <div class="header-right">
+                <button class="btn-notification" id="btnNotification">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <button class="btn-logout" id="btnLogout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Conteúdo Principal -->
+        <div class="page-content">
+            <!-- Seção de Busca e Ações -->
+            <section class="actions-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Buscar por nome, código ou categoria..."
+                    >
+                </div>
+                <button class="btn-primary" id="btnNovoProduto">
+                    <i class="fas fa-plus"></i>
+                    Novo Produto
+                </button>
+            </section>
+
+            <!-- Tabela de Produtos -->
+            <section class="content-card">
+                <div class="card-header">
+                    <h2>
+                        <i class="fas fa-list"></i>
+                        Lista de Produtos
+                    </h2>
+                    <span class="total-count" id="totalProdutos">10 produtos cadastrados</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="tabelaProdutos">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th>Categoria</th>
+                                <th>Preço Custo</th>
+                                <th>Preço Venda</th>
+                                <th>Estoque</th>
+                                <th>Fornecedor</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="produtosTableBody">
+                            <!-- Produtos serão carregados via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal de Cadastro/Edição -->
+    <div class="modal" id="modalProduto">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="modalTitle">
+                    <i class="fas fa-plus-circle"></i>
+                    Novo Produto
+                </h3>
+                <button class="modal-close" id="closeModalProduto">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="formProduto">
+                <div class="modal-body">
+                    <!-- Alerta de Sucesso/Erro -->
+                    <div id="alertModal" class="alert" style="display: none;"></div>
+
+                    <input type="hidden" id="produtoId">
+                    
+                    <!-- Linha 1 -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="codigo">
+                                <i class="fas fa-barcode"></i>
+                                Código do Produto *
+                            </label>
+                            <input 
+                                type="text" 
+                                id="codigo" 
+                                name="codigo"
+                                placeholder="Ex: SM-A54-5G-128GB"
+                                required
+                            >
+                            <span class="error-message" id="errorCodigo"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="categoria">
+                                <i class="fas fa-tags"></i>
+                                Categoria *
+                            </label>
+                            <select id="categoria" name="categoria" required>
+                                <option value="">Selecione uma categoria</option>
+                                <option value="smartphone">Smartphone</option>
+                                <option value="notebook">Notebook</option>
+                                <option value="tablet">Tablet</option>
+                                <option value="smart_tv">Smart TV</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                            <span class="error-message" id="errorCategoria"></span>
+                        </div>
+                    </div>
+
+                    <!-- Linha 2 -->
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="nome">
+                                <i class="fas fa-box"></i>
+                                Nome do Produto *
+                            </label>
+                            <input 
+                                type="text" 
+                                id="nome" 
+                                name="nome"
+                                placeholder="Ex: Samsung Galaxy A54 5G 128GB"
+                                required
+                            >
+                            <span class="error-message" id="errorNome"></span>
+                        </div>
+                    </div>
+
+                    <!-- Linha 3 -->
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="descricao">
+                                <i class="fas fa-align-left"></i>
+                                Descrição
+                            </label>
+                            <textarea 
+                                id="descricao" 
+                                name="descricao"
+                                rows="3"
+                                placeholder="Descrição detalhada do produto..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Linha 4 -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="precoCusto">
+                                <i class="fas fa-dollar-sign"></i>
+                                Preço de Custo (R$) *
+                            </label>
+                            <input 
+                                type="number" 
+                                id="precoCusto" 
+                                name="precoCusto"
+                                step="0.01"
+                                min="0"
+                                placeholder="0,00"
+                                required
+                            >
+                            <span class="error-message" id="errorPrecoCusto"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="precoVenda">
+                                <i class="fas fa-tag"></i>
+                                Preço de Venda (R$) *
+                            </label>
+                            <input 
+                                type="number" 
+                                id="precoVenda" 
+                                name="precoVenda"
+                                step="0.01"
+                                min="0"
+                                placeholder="0,00"
+                                required
+                            >
+                            <span class="error-message" id="errorPrecoVenda"></span>
+                        </div>
+                    </div>
+
+                    <!-- Linha 5 -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="estoqueAtual">
+                                <i class="fas fa-cubes"></i>
+                                Estoque Atual
+                            </label>
+                            <input 
+                                type="number" 
+                                id="estoqueAtual" 
+                                name="estoqueAtual"
+                                min="0"
+                                value="0"
+                                placeholder="0"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="estoqueMinimo">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                Estoque Mínimo *
+                            </label>
+                            <input 
+                                type="number" 
+                                id="estoqueMinimo" 
+                                name="estoqueMinimo"
+                                min="1"
+                                value="5"
+                                placeholder="5"
+                                required
+                            >
+                            <span class="error-message" id="errorEstoqueMinimo"></span>
+                        </div>
+                    </div>
+
+                    <!-- Linha 6 -->
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="fornecedor">
+                                <i class="fas fa-truck"></i>
+                                Fornecedor *
+                            </label>
+                            <select id="fornecedor" name="fornecedor" required>
+                                <option value="">Selecione um fornecedor</option>
+                                <option value="1">Samsung Eletrônica da Amazônia Ltda</option>
+                                <option value="2">Apple Computer Brasil Ltda</option>
+                                <option value="3">Motorola Mobility Comércio</option>
+                                <option value="4">LG Electronics do Brasil Ltda</option>
+                                <option value="5">Lenovo Tecnologia Brasil Ltda</option>
+                            </select>
+                            <span class="error-message" id="errorFornecedor"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="btnCancelar">
+                        <i class="fas fa-times"></i>
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-primary" id="btnSalvar">
+                        <i class="fas fa-save"></i>
+                        Salvar Produto
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Exclusão -->
+    <div class="modal" id="modalExcluir">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-trash-alt"></i>
+                    Confirmar Exclusão
+                </h3>
+                <button class="modal-close" id="closeModalExcluir">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="delete-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Tem certeza que deseja excluir este produto?</p>
+                    <p class="product-info" id="produtoExcluirNome"></p>
+                    <p class="warning-text">Esta ação não poderá ser desfeita!</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="btnCancelarExclusao">Cancelar</button>
+                <button class="btn-danger" id="btnConfirmarExclusao">
+                    <i class="fas fa-trash"></i>
+                    Excluir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+    <script src="produtos.js"></script>
+</body>
+</html>
