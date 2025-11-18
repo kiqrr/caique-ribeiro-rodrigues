@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>SAEP - Dashboard | Sistema de Gestão de Estoque</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-boxes"></i>
+                <span>SAEP Estoque</span>
+            </div>
+            <button class="toggle-btn" id="toggleSidebar">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active">
+                    <a href="dashboard.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="produtos.html">
+                        <i class="fas fa-box"></i>
+                        <span>Cadastro de Produto</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="estoque.html">
+                        <i class="fas fa-warehouse"></i>
+                        <span>Gestão de Estoque</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="fornecedores.html">
+                        <i class="fas fa-truck"></i>
+                        <span>Fornecedores</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="relatorios.html">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Relatórios</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="alertas.html">
+                        <i class="fas fa-bell"></i>
+                        <span>Alertas</span>
+                        <span class="badge">3</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name" id="userName">Administrador</span>
+                    <span class="user-role" id="userRole">Administrador</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <h1>Dashboard</h1>
+                <p class="breadcrumb">
+                    <i class="fas fa-home"></i> Início / Dashboard
+                </p>
+            </div>
+            <div class="header-right">
+                <button class="btn-notification" id="btnNotification">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <button class="btn-logout" id="btnLogout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Cards de Estatísticas -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>Total de Produtos</h3>
+                    <p class="stat-number" id="totalProdutos">10</p>
+                    <span class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 5% este mês
+                    </span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>Entradas no Mês</h3>
+                    <p class="stat-number" id="totalEntradas">102</p>
+                    <span class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 12% este mês
+                    </span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>Saídas no Mês</h3>
+                    <p class="stat-number" id="totalSaidas">89</p>
+                    <span class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 8% este mês
+                    </span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>Produtos Críticos</h3>
+                    <p class="stat-number" id="totalCriticos">3</p>
+                    <span class="stat-change negative">
+                        <i class="fas fa-arrow-up"></i> Requer atenção
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Conteúdo Principal -->
+        <div class="content-grid">
+            <!-- Produtos com Estoque Baixo -->
+            <section class="content-card">
+                <div class="card-header">
+                    <h2>
+                        <i class="fas fa-exclamation-circle"></i>
+                        Produtos com Estoque Baixo
+                    </h2>
+                    <a href="alertas.html" class="btn-link">Ver todos</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Produto</th>
+                                <th>Estoque Atual</th>
+                                <th>Estoque Mínimo</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>MACBOOK-AIR-M2</td>
+                                <td>MacBook Air M2 256GB</td>
+                                <td>4</td>
+                                <td>2</td>
+                                <td><span class="badge-status warning">Alerta</span></td>
+                            </tr>
+                            <tr>
+                                <td>SAMSUNG-TV-65-QLED</td>
+                                <td>Samsung Smart TV 65" QLED</td>
+                                <td>3</td>
+                                <td>2</td>
+                                <td><span class="badge-status warning">Alerta</span></td>
+                            </tr>
+                            <tr>
+                                <td>LG-SMART-TV-55</td>
+                                <td>LG Smart TV 55" 4K</td>
+                                <td>5</td>
+                                <td>2</td>
+                                <td><span class="badge-status critical">Crítico</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Atalhos Rápidos -->
+            <section class="content-card quick-actions">
+                <div class="card-header">
+                    <h2>
+                        <i class="fas fa-bolt"></i>
+                        Ações Rápidas
+                    </h2>
+                </div>
+                <div class="actions-grid">
+                    <a href="produtos.html" class="action-item">
+                        <div class="action-icon blue">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>Cadastrar Produto</h3>
+                        <p>Adicione novos produtos ao estoque</p>
+                    </a>
+                    <a href="estoque.html?tipo=entrada" class="action-item">
+                        <div class="action-icon green">
+                            <i class="fas fa-arrow-circle-down"></i>
+                        </div>
+                        <h3>Entrada de Estoque</h3>
+                        <p>Registre entrada de produtos</p>
+                    </a>
+                    <a href="estoque.html?tipo=saida" class="action-item">
+                        <div class="action-icon orange">
+                            <i class="fas fa-arrow-circle-up"></i>
+                        </div>
+                        <h3>Saída de Estoque</h3>
+                        <p>Registre saída de produtos</p>
+                    </a>
+                    <a href="relatorios.html" class="action-item">
+                        <div class="action-icon purple">
+                            <i class="fas fa-file-chart-line"></i>
+                        </div>
+                        <h3>Gerar Relatório</h3>
+                        <p>Visualize relatórios detalhados</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Movimentações Recentes -->
+            <section class="content-card">
+                <div class="card-header">
+                    <h2>
+                        <i class="fas fa-history"></i>
+                        Movimentações Recentes
+                    </h2>
+                    <a href="historico.html" class="btn-link">Ver histórico completo</a>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker green"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <span class="timeline-type entrada">Entrada</span>
+                                <span class="timeline-date">Hoje, 14:30</span>
+                            </div>
+                            <p>5 unidades de Samsung Galaxy A54 5G</p>
+                            <span class="timeline-user">Por: João Silva</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker red"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <span class="timeline-type saida">Saída</span>
+                                <span class="timeline-date">Hoje, 11:15</span>
+                            </div>
+                            <p>2 unidades de iPhone 15 128GB</p>
+                            <span class="timeline-user">Por: Maria Santos</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker green"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <span class="timeline-type entrada">Entrada</span>
+                                <span class="timeline-date">Ontem, 16:45</span>
+                            </div>
+                            <p>10 unidades de Lenovo Tab M10 Plus</p>
+                            <span class="timeline-user">Por: Ana Costa</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker red"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <span class="timeline-type saida">Saída</span>
+                                <span class="timeline-date">Ontem, 10:20</span>
+                            </div>
+                            <p>1 unidade de MacBook Air M2</p>
+                            <span class="timeline-user">Por: Carlos Oliveira</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal de Logout -->
+    <div class="modal" id="logoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmar Logout</h3>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <i class="fas fa-sign-out-alt modal-icon"></i>
+                <p>Tem certeza que deseja sair do sistema?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelLogout">Cancelar</button>
+                <button class="btn-primary" id="confirmLogout">Sair</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
