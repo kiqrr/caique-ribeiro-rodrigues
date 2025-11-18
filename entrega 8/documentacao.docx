@@ -1,0 +1,963 @@
+================================================================================
+                    DESCRITIVO DE TESTE DE SOFTWARE
+                 Sistema de Gestão de Estoque - SAEP
+================================================================================
+
+1. FERRAMENTAS E AMBIENTE DE TESTE
+================================================================================
+
+1.1 AMBIENTE DE TESTE
+------------------------------------------------------------------------------
+
+Sistema Operacional:
+  - Windows 10/11 (64 bits)
+  - Linux Ubuntu 22.04 LTS
+  - macOS Monterey ou superior
+
+Navegadores Web:
+  - Google Chrome versão 120+
+  - Mozilla Firefox versão 115+
+  - Microsoft Edge versão 120+
+  - Safari versão 16+ (para macOS)
+
+Servidor Web:
+  - Apache HTTP Server 2.4+ ou Nginx 1.20+
+  - Node.js 18+ (para desenvolvimento local)
+
+Banco de Dados:
+  - MySQL 8.0+ ou MariaDB 10.6+
+  - PHPMyAdmin para gerenciamento visual
+
+Resolução de Tela:
+  - Desktop: 1920x1080 (Full HD)
+  - Tablet: 768x1024
+  - Mobile: 375x667 (iPhone SE) e 412x915 (Android)
+
+1.2 FERRAMENTAS DE TESTE
+------------------------------------------------------------------------------
+
+Testes Funcionais Manuais:
+  - Navegadores com DevTools para inspeção de elementos
+  - Postman para testes de API (se aplicável)
+  - Planilha Excel/Google Sheets para registro de resultados
+
+Testes Automatizados:
+  - Jest: Framework de testes para JavaScript
+  - Cypress: Ferramenta de teste end-to-end para aplicações web
+  - Selenium WebDriver: Automação de testes em navegadores
+
+Testes de Compatibilidade:
+  - BrowserStack: Teste em múltiplos navegadores e dispositivos
+  - Responsinator: Visualização responsiva
+
+Testes de Performance:
+  - Apache JMeter: Testes de carga e performance
+  - Lighthouse (Chrome DevTools): Análise de performance e acessibilidade
+
+Ferramentas de Apoio:
+  - Git/GitHub: Controle de versão do código de testes
+  - Visual Studio Code: IDE para desenvolvimento de scripts de teste
+  - Screenshot/Screen Recording: Captura de evidências
+
+
+================================================================================
+2. CASOS DE TESTE POR REQUISITO FUNCIONAL
+================================================================================
+
+------------------------------------------------------------------------------
+CT001 - RF01: AUTENTICAÇÃO DE USUÁRIOS
+------------------------------------------------------------------------------
+Objetivo: Verificar se o sistema permite login com credenciais válidas
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT001                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF01 - Autenticação de Usuários                   |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Alta                                              |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Sistema iniciado                                |
+|                           | - Banco de dados populado com usuários            |
+|                           | - Navegador aberto na página de login             |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Usuário: admin                                  |
+|                           | - Senha: admin123                                 |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Acessar a página login.html                    |
+|                           | 2. Inserir "admin" no campo Usuário               |
+|                           | 3. Inserir "admin123" no campo Senha              |
+|                           | 4. Clicar no botão "Entrar"                       |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Sistema valida credenciais                      |
+|                           | - Usuário é redirecionado para dashboard.html     |
+|                           | - Nome do usuário aparece na sidebar              |
+|                           | - Sessão é criada no sessionStorage               |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT002 - RF01: VALIDAÇÃO DE CREDENCIAIS INVÁLIDAS
+------------------------------------------------------------------------------
+Objetivo: Verificar se o sistema bloqueia acesso com credenciais incorretas
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT002                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF01 - Autenticação de Usuários                   |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Alta                                              |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Sistema iniciado                                |
+|                           | - Navegador aberto na página de login             |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Usuário: usuario_invalido                       |
+|                           | - Senha: senha_errada                             |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Acessar a página login.html                    |
+|                           | 2. Inserir "usuario_invalido" no campo Usuário    |
+|                           | 3. Inserir "senha_errada" no campo Senha          |
+|                           | 4. Clicar no botão "Entrar"                       |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Sistema exibe mensagem de erro                  |
+|                           | - Usuário permanece na tela de login              |
+|                           | - Campo senha é limpo                             |
+|                           | - Nenhuma sessão é criada                         |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT003 - RF01: VALIDAÇÃO DE CAMPOS VAZIOS
+------------------------------------------------------------------------------
+Objetivo: Verificar validação de campos obrigatórios no login
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT003                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF01 - Autenticação de Usuários                   |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Média                                             |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Sistema iniciado                                |
+|                           | - Navegador aberto na página de login             |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Usuário: [vazio]                                |
+|                           | - Senha: [vazio]                                  |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Acessar a página login.html                    |
+|                           | 2. Deixar campos vazios                           |
+|                           | 3. Clicar no botão "Entrar"                       |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Sistema exibe mensagens de erro nos campos      |
+|                           | - Login não é processado                          |
+|                           | - Foco retorna ao primeiro campo vazio            |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT004 - RF02: CADASTRO DE NOVO PRODUTO
+------------------------------------------------------------------------------
+Objetivo: Verificar se o sistema permite cadastrar novo produto
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT004                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF02 - Cadastro de Produtos                       |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Alta                                              |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuário logado no sistema                       |
+|                           | - Estar na página produtos.html                   |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Código: TESTE-PRODUTO-001                       |
+|                           | - Nome: Produto de Teste                          |
+|                           | - Categoria: smartphone                           |
+|                           | - Descrição: Produto para teste funcional         |
+|                           | - Preço Custo: 100.00                             |
+|                           | - Preço Venda: 150.00                             |
+|                           | - Estoque Atual: 10                               |
+|                           | - Estoque Mínimo: 5                               |
+|                           | - Fornecedor: Samsung                             |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Clicar no botão "Novo Produto"                 |
+|                           | 2. Preencher todos os campos obrigatórios         |
+|                           | 3. Clicar no botão "Salvar Produto"               |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Sistema valida os dados                         |
+|                           | - Produto é inserido na lista                     |
+|                           | - Mensagem de sucesso é exibida                   |
+|                           | - Modal é fechado automaticamente                 |
+|                           | - Contador de produtos é atualizado               |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT005 - RF02: VALIDAÇÃO DE CÓDIGO DUPLICADO
+------------------------------------------------------------------------------
+Objetivo: Verificar se o sistema impede cadastro de produto com código 
+          duplicado
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT005                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF02 - Cadastro de Produtos                       |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Alta                                              |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuário logado no sistema                       |
+|                           | - Produto com código "SM-A54-5G-128GB" já         |
+|                           |   cadastrado                                      |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Código: SM-A54-5G-128GB (duplicado)             |
+|                           | - Demais campos preenchidos corretamente          |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Clicar no botão "Novo Produto"                 |
+|                           | 2. Inserir código já existente                    |
+|                           | 3. Preencher demais campos                        |
+|                           | 4. Tentar salvar                                  |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Sistema detecta duplicação                      |
+|                           | - Mensagem de erro é exibida                      |
+|                           | - Produto não é cadastrado                        |
+|                           | - Campo código é destacado                        |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT006 - RF03: EDIÇÃO DE PRODUTO EXISTENTE
+------------------------------------------------------------------------------
+Objetivo: Verificar se o sistema permite editar dados de produto
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT006                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF03 - Edição de Produtos                         |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Alta                                              |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuário logado no sistema                       |
+|                           | - Produto cadastrado na lista                     |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Preço Venda alterado de 1999.00 para 1799.00   |
+|                           | - Estoque Mínimo alterado de 5 para 10            |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Localizar produto na lista                     |
+|                           | 2. Clicar no botão "Editar"                       |
+|                           | 3. Alterar campos desejados                       |
+|                           | 4. Clicar em "Salvar Produto"                     |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Sistema carrega dados atuais no formulário      |
+|                           | - Alterações são salvas                           |
+|                           | - Lista é atualizada com novos valores            |
+|                           | - Mensagem de sucesso é exibida                   |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT007 - RF04: EXCLUSÃO DE PRODUTO
+------------------------------------------------------------------------------
+Objetivo: Verificar se o sistema permite excluir produto com confirmação
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT007                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF04 - Exclusão de Produtos                       |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Alta                                              |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuário logado no sistema                       |
+|                           | - Produto cadastrado sem movimentações            |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Produto a excluir: Lenovo Tab M10 Plus          |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Localizar produto na lista                     |
+|                           | 2. Clicar no botão "Excluir"                      |
+|                           | 3. Ler modal de confirmação                       |
+|                           | 4. Clicar em "Confirmar Exclusão"                 |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Modal de confirmação é exibido                  |
+|                           | - Nome do produto aparece no modal                |
+|                           | - Produto é removido da lista                     |
+|                           | - Contador é atualizado                           |
+|                           | - Modal é fechado                                 |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT008 - RF05: CONSULTA DE PRODUTOS POR BUSCA
+------------------------------------------------------------------------------
+Objetivo: Verificar funcionalidade de busca em tempo real
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT008                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF05 - Consulta de Produtos                       |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Média                                             |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuário logado no sistema                       |
+|                           | - Múltiplos produtos cadastrados                  |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Termo de busca: "Samsung"                       |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Acessar página de produtos                     |
+|                           | 2. Digitar "Samsung" no campo de busca            |
+|                           | 3. Observar resultados                            |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Lista é filtrada em tempo real                  |
+|                           | - Apenas produtos Samsung são exibidos            |
+|                           | - Contador é atualizado                           |
+|                           | - Busca é case-insensitive                        |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT009 - RF06: LISTAGEM DE PRODUTOS
+------------------------------------------------------------------------------
+Objetivo: Verificar exibição completa da lista de produtos
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT009                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF06 - Listagem de Produtos                       |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Alta                                              |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuário logado no sistema                       |
+|                           | - Produtos cadastrados no banco de dados          |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | N/A                                               |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Fazer login no sistema                         |
+|                           | 2. Acessar menu "Cadastro de Produto"             |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Tabela exibe todos os produtos                  |
+|                           | - Colunas: Código, Nome, Categoria, Preços,       |
+|                           |   Estoque, Fornecedor, Ações                      |
+|                           | - Badges coloridos por categoria                  |
+|                           | - Botões de ação visíveis                         |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT010 - RF07: REGISTRO DE ENTRADA DE ESTOQUE
+------------------------------------------------------------------------------
+Objetivo: Verificar registro de entrada de produtos
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT010                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF07 - Registro de Entrada de Estoque             |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Alta                                              |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuário logado no sistema                       |
+|                           | - Estar na página estoque.html                    |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Produto: Samsung Galaxy A54                     |
+|                           | - Quantidade: 20                                  |
+|                           | - Data/Hora: 18/11/2024 10:00                     |
+|                           | - Motivo: Compra de fornecedor                    |
+|                           | - Observação: Nota fiscal 54321                   |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Clicar em "Nova Entrada"                       |
+|                           | 2. Selecionar produto                             |
+|                           | 3. Inserir quantidade                             |
+|                           | 4. Inserir data/hora                              |
+|                           | 5. Inserir motivo                                 |
+|                           | 6. Inserir observação                             |
+|                           | 7. Clicar em "Registrar Movimentação"             |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Movimentação é registrada                       |
+|                           | - Histórico é atualizado                          |
+|                           | - Badge "Entrada" verde é exibido                 |
+|                           | - Resumo do mês é atualizado                      |
+|                           | - Responsável é registrado automaticamente        |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT011 - RF08: REGISTRO DE SAÍDA DE ESTOQUE
+------------------------------------------------------------------------------
+Objetivo: Verificar registro de saída de produtos
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT011                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF08 - Registro de Saída de Estoque               |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Alta                                              |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuário logado no sistema                       |
+|                           | - Produto com estoque disponível                  |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Produto: iPhone 15 128GB                        |
+|                           | - Quantidade: 2                                   |
+|                           | - Data/Hora: 18/11/2024 14:30                     |
+|                           | - Motivo: Venda online                            |
+|                           | - Observação: Pedido #1567                        |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Clicar em "Nova Saída"                         |
+|                           | 2. Selecionar produto                             |
+|                           | 3. Inserir quantidade                             |
+|                           | 4. Inserir data/hora                              |
+|                           | 5. Inserir motivo                                 |
+|                           | 6. Inserir observação                             |
+|                           | 7. Clicar em "Registrar Movimentação"             |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Movimentação é registrada                       |
+|                           | - Histórico é atualizado                          |
+|                           | - Badge "Saída" vermelho é exibido                |
+|                           | - Resumo do mês é atualizado                      |
+|                           | - Responsável é registrado automaticamente        |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT012 - RF09: CONSULTA DE HISTÓRICO DE MOVIMENTAÇÕES
+------------------------------------------------------------------------------
+Objetivo: Verificar visualização do histórico completo
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT012                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF09 - Consulta de Histórico de Movimentações     |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Média                                             |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuário logado no sistema                       |
+|                           | - Movimentações registradas no sistema            |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | N/A                                               |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Acessar página Gestão de Estoque               |
+|                           | 2. Visualizar tabela de movimentações             |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Tabela exibe todas as movimentações             |
+|                           | - Informações: Tipo, Data/Hora, Produto,          |
+|                           |   Quantidade, Motivo, Responsável, Observação     |
+|                           | - Ordenação por data decrescente                  |
+|                           | - Badges coloridos por tipo                       |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT013 - RF09: FILTRO DE MOVIMENTAÇÕES POR TIPO
+------------------------------------------------------------------------------
+Objetivo: Verificar filtro por tipo de movimentação
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT013                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF09 - Consulta de Histórico de Movimentações     |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Média                                             |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuário logado no sistema                       |
+|                           | - Movimentações de entrada e saída registradas    |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Filtro tipo: Entradas                           |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Acessar página Gestão de Estoque               |
+|                           | 2. Selecionar "Entradas" no filtro de tipo        |
+|                           | 3. Observar resultados                            |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Lista é filtrada automaticamente                |
+|                           | - Apenas entradas são exibidas                    |
+|                           | - Contador é atualizado                           |
+|                           | - Filtro permanece selecionado                    |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT014 - RF10: ALERTAS DE ESTOQUE MÍNIMO
+------------------------------------------------------------------------------
+Objetivo: Verificar geração de alertas automáticos
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT014                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF10 - Alertas de Estoque Mínimo                  |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Alta                                              |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Produtos com estoque igual ou abaixo do mínimo  |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Produto: MacBook Air M2 (Estoque: 4, Mínimo: 2)|
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Fazer login no sistema                         |
+|                           | 2. Acessar Dashboard                              |
+|                           | 3. Verificar seção "Produtos com Estoque Baixo"   |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Produto aparece na lista de alertas             |
+|                           | - Badge de status é exibido (Alerta/Crítico)      |
+|                           | - Notificação aparece no ícone de sino            |
+|                           | - Contador de produtos críticos é atualizado      |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT015 - RF11: GERAÇÃO DE RELATÓRIOS
+------------------------------------------------------------------------------
+Objetivo: Verificar exibição de dados estatísticos
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT015                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF11 - Geração de Relatórios de Estoque           |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Média                                             |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuário logado no sistema                       |
+|                           | - Movimentações registradas                       |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | N/A                                               |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Fazer login no sistema                         |
+|                           | 2. Acessar Dashboard                              |
+|                           | 3. Verificar cards estatísticos                   |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Cards exibem: Total de Produtos, Entradas do    |
+|                           |   Mês, Saídas do Mês, Produtos Críticos           |
+|                           | - Valores são calculados corretamente             |
+|                           | - Ícones e cores diferenciados                    |
+|                           | - Indicadores de tendência são exibidos           |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT016 - RF12: GESTÃO DE NÍVEIS DE ACESSO
+------------------------------------------------------------------------------
+Objetivo: Verificar controle de permissões por tipo de usuário
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT016                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF12 - Gestão de Níveis de Acesso                 |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Alta                                              |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuários com diferentes níveis cadastrados      |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Usuário nível "Consulta":                       |
+|                           |   carlos.oliveira / senha789                      |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Fazer login com usuário de consulta            |
+|                           | 2. Verificar menu e funcionalidades disponíveis   |
+|                           | 3. Tentar acessar funções restritas               |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Usuário tem acesso apenas à visualização        |
+|                           | - Botões de cadastro/edição/exclusão devem estar  |
+|                           |   desabilitados ou ocultos                        |
+|                           | - Nível de acesso é exibido na sidebar            |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT017 - RF13: LOGOUT DE USUÁRIOS
+------------------------------------------------------------------------------
+Objetivo: Verificar funcionalidade de encerramento de sessão
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT017                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF13 - Logout de Usuários                         |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Alta                                              |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Usuário logado no sistema                       |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | N/A                                               |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Estar em qualquer página do sistema            |
+|                           | 2. Clicar no botão "Sair"                         |
+|                           | 3. Confirmar logout no modal                      |
+|                           | 4. Observar redirecionamento                      |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Modal de confirmação é exibido                  |
+|                           | - Após confirmação, sessão é encerrada            |
+|                           | - sessionStorage é limpo                          |
+|                           | - Usuário é redirecionado para login.html         |
+|                           | - Não é possível voltar ao sistema usando botão   |
+|                           |   "Voltar"                                        |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT018 - TESTE DE RESPONSIVIDADE MOBILE
+------------------------------------------------------------------------------
+Objetivo: Verificar adaptação da interface para dispositivos móveis
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT018                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF Geral - Interface Responsiva                   |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Média                                             |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Sistema acessível                               |
+|                           | - Dispositivo móvel ou emulador                   |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | - Resolução: 375x667 (iPhone SE)                  |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Acessar sistema em dispositivo móvel           |
+|                           | 2. Navegar por todas as páginas                   |
+|                           | 3. Testar formulários                             |
+|                           | 4. Verificar tabelas                              |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Layout se adapta à tela pequena                 |
+|                           | - Sidebar colapsa automaticamente                 |
+|                           | - Tabelas têm scroll horizontal                   |
+|                           | - Botões são acessíveis                           |
+|                           | - Formulários são utilizáveis                     |
+|                           | - Textos legíveis sem zoom                        |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT019 - TESTE DE COMPATIBILIDADE ENTRE NAVEGADORES
+------------------------------------------------------------------------------
+Objetivo: Verificar funcionamento em diferentes navegadores
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT019                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF Geral - Compatibilidade                        |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Média                                             |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Sistema acessível                               |
+|                           | - Navegadores instalados                          |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | N/A                                               |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Acessar sistema no Chrome                      |
+|                           | 2. Testar funcionalidades principais              |
+|                           | 3. Repetir no Firefox                             |
+|                           | 4. Repetir no Edge                                |
+|                           | 5. Repetir no Safari (se disponível)              |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Interface renderiza corretamente em todos os    |
+|                           |   navegadores                                     |
+|                           | - Funcionalidades operam normalmente              |
+|                           | - Estilos CSS são aplicados corretamente          |
+|                           | - JavaScript executa sem erros                    |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+------------------------------------------------------------------------------
+CT020 - TESTE DE PERFORMANCE
+------------------------------------------------------------------------------
+Objetivo: Verificar tempo de carregamento e resposta
+
++---------------------------+---------------------------------------------------+
+| Campo                     | Descrição                                         |
++---------------------------+---------------------------------------------------+
+| ID do Caso de Teste       | CT020                                             |
++---------------------------+---------------------------------------------------+
+| Requisito Funcional       | RF Geral - Performance                            |
++---------------------------+---------------------------------------------------+
+| Prioridade                | Baixa                                             |
++---------------------------+---------------------------------------------------+
+| Pré-condições             | - Sistema em produção ou ambiente de teste        |
+|                           | - Ferramenta Lighthouse disponível                |
++---------------------------+---------------------------------------------------+
+| Dados de Entrada          | N/A                                               |
++---------------------------+---------------------------------------------------+
+| Passos de Execução        | 1. Abrir Chrome DevTools                          |
+|                           | 2. Acessar aba Lighthouse                         |
+|                           | 3. Executar análise de performance                |
+|                           | 4. Verificar métricas                             |
++---------------------------+---------------------------------------------------+
+| Resultado Esperado        | - Tempo de carregamento inicial < 3 segundos      |
+|                           | - First Contentful Paint < 1.8s                   |
+|                           | - Time to Interactive < 3.8s                      |
+|                           | - Score de performance > 80                       |
+|                           | - Sem erros no console                            |
++---------------------------+---------------------------------------------------+
+| Resultado Obtido          | [A preencher durante execução]                    |
++---------------------------+---------------------------------------------------+
+| Status                    | [Aprovado/Reprovado]                              |
++---------------------------+---------------------------------------------------+
+
+
+================================================================================
+3. MATRIZ DE RASTREABILIDADE
+================================================================================
+
++----------------------+---------------------------+------------------+
+| Requisito            | Casos de Teste            | Prioridade       |
++----------------------+---------------------------+------------------+
+| RF01 - Autenticação  | CT001, CT002, CT003       | Alta             |
+| de Usuários          |                           |                  |
++----------------------+---------------------------+------------------+
+| RF02 - Cadastro de   | CT004, CT005              | Alta             |
+| Produtos             |                           |                  |
++----------------------+---------------------------+------------------+
+| RF03 - Edição de     | CT006                     | Alta             |
+| Produtos             |                           |                  |
++----------------------+---------------------------+------------------+
+| RF04 - Exclusão de   | CT007                     | Alta             |
+| Produtos             |                           |                  |
++----------------------+---------------------------+------------------+
+| RF05 - Consulta de   | CT008                     | Média            |
+| Produtos             |                           |                  |
++----------------------+---------------------------+------------------+
+| RF06 - Listagem de   | CT009                     | Alta             |
+| Produtos             |                           |                  |
++----------------------+---------------------------+------------------+
+| RF07 - Registro de   | CT010                     | Alta             |
+| Entrada              |                           |                  |
++----------------------+---------------------------+------------------+
+| RF08 - Registro de   | CT011                     | Alta             |
+| Saída                |                           |                  |
++----------------------+---------------------------+------------------+
+| RF09 - Histórico de  | CT012, CT013              | Média            |
+| Movimentações        |                           |                  |
++----------------------+---------------------------+------------------+
+| RF10 - Alertas de    | CT014                     | Alta             |
+| Estoque              |                           |                  |
++----------------------+---------------------------+------------------+
+| RF11 - Relatórios    | CT015                     | Média            |
++----------------------+---------------------------+------------------+
+| RF12 - Níveis de     | CT016                     | Alta             |
+| Acesso               |                           |                  |
++----------------------+---------------------------+------------------+
+| RF13 - Logout        | CT017                     | Alta             |
++----------------------+---------------------------+------------------+
+| Responsividade       | CT018                     | Média            |
++----------------------+---------------------------+------------------+
+| Compatibilidade      | CT019                     | Média            |
++----------------------+---------------------------+------------------+
+| Performance          | CT020                     | Baixa            |
++----------------------+---------------------------+------------------+
+
+
+================================================================================
+4. ESTRATÉGIA DE EXECUÇÃO
+================================================================================
+
+4.1 ORDEM DE EXECUÇÃO
+------------------------------------------------------------------------------
+
+Fase 1 - Testes Críticos (Alta Prioridade):
+  - CT001 - Autenticação com credenciais válidas
+  - CT002 - Validação de credenciais inválidas
+  - CT003 - Validação de campos vazios no login
+  - CT004 - Cadastro de novo produto
+  - CT005 - Validação de código duplicado
+  - CT006 - Edição de produto existente
+  - CT007 - Exclusão de produto
+  - CT010 - Registro de entrada de estoque
+  - CT011 - Registro de saída de estoque
+  - CT014 - Alertas de estoque mínimo
+  - CT016 - Gestão de níveis de acesso
+  - CT017 - Logout de usuários
+
+Fase 2 - Testes Secundários (Média Prioridade):
+  - CT008 - Consulta de produtos por busca
+  - CT009 - Listagem de produtos
+  - CT012 - Consulta de histórico de movimentações
+  - CT013 - Filtro de movimentações por tipo
+  - CT015 - Geração de relatórios
+  - CT018 - Responsividade mobile
+  - CT019 - Compatibilidade entre navegadores
+
+Fase 3 - Testes Complementares (Baixa Prioridade):
+  - CT020 - Teste de performance
+
+4.2 CRITÉRIOS DE APROVAÇÃO
+------------------------------------------------------------------------------
+
+Aprovado:
+  Resultado obtido corresponde ao resultado esperado. Todas as 
+  funcionalidades testadas operam conforme especificado.
+
+Reprovado:
+  Resultado obtido difere do resultado esperado. Funcionalidades apresentam
+  comportamento incorreto, erros ou não executam conforme especificado.
+
+Bloqueado:
+  Teste não pode ser executado devido a dependência não atendida ou problema
+  no ambiente de teste.
+
+4.3 REGISTRO DE EVIDÊNCIAS
+------------------------------------------------------------------------------
+
+Para cada caso de teste executado, devem ser coletadas as seguintes 
+evidências:
+
+1. Screenshots de telas importantes:
+   - Tela antes da ação
+   - Tela durante a execução
+   - Tela com resultado final
+
+2. Gravação de tela para fluxos complexos:
+   - Processos que envolvam múltiplas etapas
+   - Interações importantes do usuário
+   - Comportamentos dinâmicos da interface
+
+3. Logs do console do navegador:
+   - Capturar mensagens de erro JavaScript
+   - Verificar warnings e avisos
+   - Documentar requisições AJAX (se aplicável)
+
+4. Relatórios gerados pelas ferramentas automatizadas:
+   - Relatório completo do Lighthouse
+   - Resultados de testes do Cypress
+   - Métricas do JMeter (se aplicável)
+
+5. Documentação de bugs encontrados:
+   - Descrição detalhada do problema
+   - Passos para reprodução
+   - Comportamento esperado vs obtido
+   - Severidade e prioridade
+   - Ambiente onde ocorreu
+
+
+================================================================================
+5. CONCLUSÃO
+================================================================================
+
+Esta especificação de testes de software fornece uma cobertura completa dos
+requisitos funcionais do Sistema de Gestão de Estoque desenvolvido como parte
+do projeto SAEP (Sistema de Avaliação da Educação Profissional).
+
+Os casos de teste foram elaborados seguindo padrões da indústria e boas 
+práticas de engenharia de software, garantindo:
+
+- Cobertura de todos os requisitos funcionais especificados
+- Validação de entradas e saídas do sistema
+- Verificação de regras de negócio
+- Testes de usabilidade e experiência do usuário
+- Compatibilidade com diferentes plataformas
+- Performance e responsividade adequadas
+
+A execução sistemática e documentada destes casos de teste garantirá a 
+qualidade, confiabilidade e conformidade do sistema antes de sua implantação
+em ambiente de produção.
+
+Recomendações:
+1. Executar os testes na ordem de prioridade especificada
+2. Documentar todos os resultados obtidos
+3. Coletar evidências para todos os casos de teste
+4. Reportar bugs encontrados imediatamente
+5. Re-executar testes após correções de bugs
+6. Manter a documentação de testes atualizada
+
+================================================================================
+FIM DO DOCUMENTO
+================================================================================

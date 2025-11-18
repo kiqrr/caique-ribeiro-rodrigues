@@ -1,0 +1,449 @@
+Lista de Requisitos de Infraestrutura
+1. Introdução
+Este documento especifica os requisitos mínimos e recomendados de infraestrutura para a implantação e operação do Sistema de Gestão de Estoque desenvolvido para o SAEP (Sistema de Avaliação da Educação Profissional).​
+
+Os requisitos estão divididos em categorias de hardware, software, rede e segurança, contemplando tanto ambiente de desenvolvimento quanto ambiente de produção.​
+
+2. Requisitos de Hardware
+2.1 Servidor de Aplicação Web
+Configuração Mínima:
+
+Processador: Intel Core i3 ou AMD Ryzen 3 (2.0 GHz, Dual Core)​
+
+Memória RAM: 4 GB​
+
+Armazenamento: 40 GB de espaço livre em disco​
+
+Tipo de Disco: HDD SATA​
+
+Placa de Rede: 100 Mbps​
+
+Configuração Recomendada:
+
+Processador: Intel Core i5 ou AMD Ryzen 5 (3.0 GHz, Quad Core)​
+
+Memória RAM: 8 GB​
+
+Armazenamento: 80 GB de espaço livre em disco​
+
+Tipo de Disco: SSD SATA ou NVMe​
+
+Placa de Rede: Gigabit Ethernet (1000 Mbps)​
+
+2.2 Servidor de Banco de Dados
+Configuração Mínima:
+
+Processador: Intel Core i5 ou AMD Ryzen 5 (2.5 GHz, Quad Core)​
+
+Memória RAM: 8 GB​
+
+Armazenamento: 100 GB de espaço livre em disco​
+
+Tipo de Disco: SSD SATA (recomendado para melhor performance)​
+
+Placa de Rede: Gigabit Ethernet (1000 Mbps)​
+
+Configuração Recomendada:
+
+Processador: Intel Xeon ou AMD EPYC (3.0 GHz, 6+ Cores)​
+
+Memória RAM: 16 GB​
+
+Armazenamento: 250 GB de espaço livre em disco​
+
+Tipo de Disco: SSD NVMe em RAID 1 para redundância​
+
+Placa de Rede: Dual Gigabit Ethernet (redundância de rede)​
+
+2.3 Estações de Trabalho Cliente
+Configuração Mínima:
+
+Processador: Intel Core i3 ou AMD Ryzen 3 (2.0 GHz, Dual Core)​
+
+Memória RAM: 4 GB​
+
+Armazenamento: 20 GB de espaço livre em disco​
+
+Resolução de Tela: 1366x768 pixels​
+
+Placa de Rede: 100 Mbps​
+
+Configuração Recomendada:
+
+Processador: Intel Core i5 ou AMD Ryzen 5 (2.5 GHz, Quad Core)​
+
+Memória RAM: 8 GB​
+
+Armazenamento: 50 GB de espaço livre em disco​
+
+Resolução de Tela: 1920x1080 pixels (Full HD)​
+
+Placa de Rede: Gigabit Ethernet (1000 Mbps)​
+
+3. Requisitos de Software
+3.1 Sistema Operacional - Servidor de Aplicação
+Sistemas Operacionais Suportados:
+
+Windows Server:
+
+Windows Server 2019 ou superior​
+
+Windows Server 2016 (com todas as atualizações)​
+
+Linux (Recomendado):
+
+Ubuntu Server 20.04 LTS ou superior​
+
+Ubuntu Server 22.04 LTS​
+
+CentOS 8 ou superior​
+
+Debian 11 ou superior​
+
+Licenciamento: Para Windows Server, é necessária licença válida. Para Linux, distribuições gratuitas são recomendadas.​
+
+3.2 Sistema Operacional - Servidor de Banco de Dados
+Sistemas Operacionais Suportados:
+
+Windows Server:
+
+Windows Server 2019 ou superior (64 bits)​
+
+Windows Server 2016 (64 bits, com atualizações)​
+
+Linux (Recomendado):
+
+Ubuntu Server 20.04 LTS ou superior (64 bits)​
+
+Ubuntu Server 22.04 LTS (64 bits)​
+
+CentOS 8 ou superior (64 bits)​
+
+3.3 Servidor Web
+Software Necessário:
+
+Apache HTTP Server:
+
+Versão 2.4.41 ou superior​
+
+Módulos requeridos: mod_rewrite, mod_ssl, mod_headers​
+
+Nginx (Alternativa):
+
+Versão 1.20 ou superior​
+
+Suporte a SSL/TLS​
+
+Node.js (Opcional para desenvolvimento):
+
+Versão 18 LTS ou superior​
+
+NPM versão 9 ou superior​
+
+3.4 Sistema Gerenciador de Banco de Dados (SGBD)
+SGBD Suportados:
+
+MySQL:
+
+Versão 8.0 ou superior​
+
+InnoDB como engine de armazenamento​
+
+MariaDB (Recomendado):
+
+Versão 10.6 ou superior​
+
+Compatibilidade total com MySQL​
+
+Ferramentas de Gerenciamento:
+
+PHPMyAdmin 5.2 ou superior​
+
+MySQL Workbench 8.0 ou superior​
+
+3.5 Linguagem de Programação e Runtime
+Backend (Opcional para versão dinâmica):
+
+Python:
+
+Versão 3.9 ou superior​
+
+Django 4.2 LTS ou superior​
+
+PHP (Alternativa):
+
+Versão 8.0 ou superior​
+
+Extensões: mysqli, pdo_mysql, json, mbstring​
+
+Frontend:
+
+HTML5 - Padrão da web​​
+
+CSS3 - Para estilização​​
+
+JavaScript ES6+ - Para interatividade​
+
+3.6 Navegadores Web - Estações Cliente
+Navegadores Suportados:
+
+Google Chrome: Versão 120 ou superior​
+
+Mozilla Firefox: Versão 115 ESR ou superior​
+
+Microsoft Edge: Versão 120 ou superior​
+
+Safari: Versão 16 ou superior (macOS/iOS)​
+
+Observação: JavaScript deve estar habilitado em todos os navegadores.​
+
+3.7 Sistema Operacional - Estações Cliente
+Sistemas Operacionais Suportados:
+
+Windows:
+
+Windows 10 (64 bits, versão 21H2 ou superior)​
+
+Windows 11 (64 bits)​
+
+Linux:
+
+Ubuntu Desktop 20.04 LTS ou superior​
+
+Fedora Workstation 36 ou superior​
+
+Linux Mint 20 ou superior​
+
+macOS:
+
+macOS Monterey (12.0) ou superior​
+
+macOS Ventura (13.0) ou superior​
+
+4. Requisitos de Rede
+4.1 Infraestrutura de Rede
+Especificações Mínimas:
+
+Velocidade de Rede Local (LAN): 100 Mbps​
+
+Switch: Switch gerenciável com suporte a VLAN​
+
+Cabeamento: Cat5e ou superior​
+
+Largura de Banda Internet: 10 Mbps download / 5 Mbps upload​
+
+Especificações Recomendadas:
+
+Velocidade de Rede Local (LAN): Gigabit Ethernet (1000 Mbps)​
+
+Switch: Switch gerenciável Gigabit com QoS​
+
+Cabeamento: Cat6 ou Cat6a​
+
+Largura de Banda Internet: 50 Mbps download / 20 Mbps upload​
+
+Redundância: Conexões de rede redundantes para servidores críticos​
+
+4.2 Endereçamento IP
+Configuração de Rede:
+
+IP do Servidor Web: IP estático configurado na rede interna​
+
+IP do Servidor de Banco de Dados: IP estático em rede isolada/VLAN​
+
+Estações Cliente: DHCP ou IP estático conforme política da rede​
+
+Sub-rede: /24 (255.255.255.0) ou conforme arquitetura da rede​
+
+4.3 Portas de Rede
+Portas que Devem Estar Abertas:
+
+Porta 80 (HTTP): Para acesso web não criptografado​
+
+Porta 443 (HTTPS): Para acesso web criptografado (recomendado)​
+
+Porta 3306 (MySQL/MariaDB): Comunicação entre servidor web e banco de dados​
+
+Porta 22 (SSH): Acesso remoto seguro ao servidor (apenas administradores)​
+
+Observação: As portas de banco de dados devem ser acessíveis apenas internamente, não expostas à internet.​
+
+5. Requisitos de Segurança
+5.1 Certificados SSL/TLS
+Requerimentos:
+
+Certificado SSL: Certificado SSL/TLS válido para HTTPS​
+
+Tipo: Certificado Domain Validated (DV) mínimo​
+
+Recomendado: Certificado Organization Validated (OV) ou Extended Validation (EV)​
+
+Provedor: Let's Encrypt (gratuito) ou provedor comercial​
+
+5.2 Firewall
+Configurações Necessárias:
+
+Firewall de Rede: Firewall de hardware ou software na borda da rede​
+
+Firewall do Servidor: Firewall ativo no servidor web e banco de dados​
+
+Regras: Apenas portas necessárias abertas, demais bloqueadas​
+
+Filtragem: Filtragem de pacotes e inspeção de estados habilitada​
+
+5.3 Antivírus e Antimalware
+Proteção Requerida:
+
+Antivírus: Solução antivírus instalada e atualizada em todos os servidores Windows​
+
+Antimalware: Proteção contra malware e ransomware​
+
+Atualizações: Definições de vírus atualizadas diariamente​
+
+5.4 Backup e Recuperação
+Política de Backup:
+
+Backup Completo: Backup completo semanal do banco de dados​
+
+Backup Incremental: Backup incremental diário​
+
+Backup de Arquivos: Backup dos arquivos da aplicação web semanalmente​
+
+Armazenamento: Backups armazenados em local separado fisicamente​
+
+Testes de Restauração: Testes mensais de recuperação de backup​
+
+Retenção: Mínimo de 30 dias de histórico de backups​
+
+6. Requisitos de Escalabilidade
+6.1 Ambiente de Produção Escalável
+Para Crescimento Futuro:
+
+Balanceamento de Carga: Implementação de load balancer para múltiplos servidores web​
+
+Cluster de Banco de Dados: Replicação master-slave ou cluster para alta disponibilidade​
+
+Cache: Sistema de cache (Redis ou Memcached) para melhor performance​
+
+CDN: Content Delivery Network para assets estáticos (opcional)​
+
+6.2 Monitoramento
+Ferramentas de Monitoramento:
+
+Monitoramento de Servidor: Nagios, Zabbix ou similar​
+
+Logs: Sistema centralizado de logs (ELK Stack ou similar)​
+
+Métricas: Monitoramento de CPU, RAM, disco e rede​
+
+Alertas: Sistema de alertas para eventos críticos​
+
+7. Requisitos de Desenvolvimento
+7.1 Ambiente de Desenvolvimento
+Configuração para Desenvolvedores:
+
+IDE: Visual Studio Code, Sublime Text ou similar​
+
+Controle de Versão: Git 2.30 ou superior​
+
+Node.js: Versão 18 LTS para ferramentas de build​
+
+Servidor Local: XAMPP, WAMP ou Docker para desenvolvimento local​
+
+7.2 Versionamento de Código
+Sistema de Controle de Versão:
+
+Git: Sistema Git instalado​
+
+Repositório Remoto: GitHub, GitLab ou Bitbucket​
+
+Branch Strategy: Git Flow ou GitHub Flow​
+
+8. Requisitos Adicionais
+8.1 Documentação
+Documentação Necessária:
+
+Documentação técnica do sistema​
+
+Manual do usuário​
+
+Documentação de API (se aplicável)​
+
+Diagramas de arquitetura​
+
+8.2 Treinamento
+Capacitação de Equipe:
+
+Treinamento para administradores de sistema​
+
+Treinamento para usuários finais​
+
+Documentação de procedimentos operacionais​
+
+9. Checklist de Implantação
+9.1 Pré-Implantação
+ Hardware do servidor adquirido e configurado​
+
+ Sistema operacional instalado e atualizado​
+
+ Servidor web (Apache/Nginx) instalado e configurado​
+
+ SGBD (MySQL/MariaDB) instalado e configurado​
+
+ Certificado SSL/TLS obtido e instalado​
+
+ Firewall configurado com regras apropriadas​
+
+ Backup automático configurado e testado​
+
+ Rede configurada com IPs estáticos​
+
+ Monitoramento configurado​
+
+9.2 Implantação
+ Código-fonte da aplicação transferido para o servidor​
+
+ Banco de dados criado e populado​
+
+ Permissões de arquivos e diretórios configuradas​
+
+ Variáveis de ambiente configuradas​
+
+ Testes de conectividade realizados​
+
+ Testes funcionais completos executados​
+
+ Performance e carga testadas​
+
+9.3 Pós-Implantação
+ Usuários criados no sistema​
+
+ Treinamento da equipe realizado​
+
+ Documentação entregue​
+
+ Plano de contingência estabelecido​
+
+ Monitoramento ativo e alertas funcionando​
+
+10. Considerações Finais
+Este documento especifica os requisitos mínimos e recomendados para a infraestrutura do Sistema de Gestão de Estoque. É fundamental seguir as recomendações para garantir desempenho adequado, segurança e disponibilidade do sistema.​
+
+Observações Importantes:
+
+Os requisitos mínimos são adequados para ambientes de teste ou pequenas operações (até 10 usuários simultâneos)​
+
+Os requisitos recomendados devem ser utilizados em ambientes de produção​
+
+Para operações com mais de 50 usuários simultâneos, considere arquitetura escalável com balanceamento de carga​
+
+Mantenha sempre o sistema operacional e todos os softwares atualizados com patches de segurança​
+
+Realize backups regulares e teste a restauração periodicamente​
+
+Suporte Técnico:
+Para questões específicas sobre configuração de infraestrutura, consulte a documentação oficial de cada componente ou entre em contato com o suporte técnico do SAEP.​
+
+Versão do Documento: 1.0
+Data: 18 de novembro de 2025
+Preparado por: Caique Ribeiro Rodrigues
